@@ -4,8 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEEK 1</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div>Hello this is me practicing the git and its commands for thr first week at hashira.</div>
+    
+    <label for="yourName">Your Name</label>
+<input id="yourName" name="yourName">
+
+<fieldset>
+  <legend>Name</legend>
+  <p>First name <input name="firstName"></p>
+  <p>Last name <input name="lastName"></p>
+</fieldset>
+
+<select name="country">
+  <optgroup label="Europe">
+    <option>France</option>
+    <option>UK</option>
+  </optgroup>
+  <optgroup label="Asia">
+    <option>India</option>
+    <option>Japan</option>
+  </optgroup>
+</select>
+
+<input name="firstName" accesskey="f" tabindex="1">
+
+<input type="search" name="search">
+<input type="tel" name="telephone_number">
+<input type="url" name="web_address">
+<input type="email" name="email_address">
+<input type="number" name="quantity" step="2" min="20" max="30">
+<input type="range" name="temperature" min="15" max="25" step="0.5" value="18.5">
+<input type="date">
+<input type="time">
+<input type="month">
+<input type="week">
+<input type="datetime-local">
+<input type="date" min="2025-10-01" max="2025-10-31">
+<input type="color" name="color" value="#ff8800">
+<label for="email_address">Email address</label>
+<input type="email" id="email_address" name="email_address" placeholder="you@somewhere.com">
+<input type="text" name="query" autofocus>
+<input name="country" list="country_name">
+
+<datalist id="country_name">
+  <option value="Afghanistan">
+  <option value="Albania">
+  <option value="Algeria">
+  <option value="Andorra">
+  <option value="Armenia">
+  <option value="Australia">
+  <option value="Austria">
+  <option value="Azerbaijan">
+</datalist>
+<video src="video.mp4" width="300" height="200" controls></video>
+
+<video src="video.mp4" poster="elemental-up-inside-out-pixar.avif" width="300" height="200" controls  muted loop></video>
+<canvas id="myCanvas" width="100" height="450">
+    Your browser does not support canvas.
+</canvas>
+<canvas id="art" width="200" height="200"></canvas>
+
+<script>
+  const c = document.getElementById("art");
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "orange";
+  ctx.fillRect(20, 20, 150, 100);
+</script>
+
+
 </body>
 </html>

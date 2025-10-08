@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Demo: Tags & Attributes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        table, th, td { border: 1px solid #333; border-collapse: collapse; padding: 5px; text-align: center; margin-bottom: 20px; }
+        .alternative { background-color: #f0f0f0; }
+        .skip-link { position: absolute; left: -999px; top: -999px; }
+        .skip-link:focus { position: static; background: yellow; padding: 5px; }
+        fieldset { margin-bottom: 15px; padding: 10px; }
+        legend { font-weight: bold; }
+        input, select, textarea { margin-bottom: 10px; display: block; padding: 5px; }
+        mark { background-color: yellow; }
+    </style>
+</head>
+<body>
+
+<h1>HTML Demo: Tags & Attributes</h1>
+
+<hr>
+<h2>1. Highlighting Text</h2>
+<p>He wants to play with his <mark>Legos</mark></p>
+
+<hr>
+<h2>2. Presentational Tags</h2>
+<p>This is <s>strikethrough</s></p>
+<p>This is <u>underlined</u></p>
+<p>This is <i>italic</i> and this is <b>bold</b></p>
+<p>This is <small>small print</small></p>
+
+<hr>
+<h2>3. Conditional Comments (IE only)</h2>
+<p>In modern browsers, this comment is ignored. Only IE ≤ 9 would load extra CSS:</p>
+<pre>
+&lt;!--[if IE]&gt;&lt;link href="stupidie.css" rel="stylesheet"&gt;&lt;![endif]--&gt;
+</pre>
+
+<hr>
+<h2>4. Tables: Columns, Headers, Footers</h2>
+<h3>Using colgroup & col</h3>
+<table>
+    <colgroup>
+        <col>
+        <col class="alternative">
+        <col>
+    </colgroup>
+    <tr>
+        <td>This</td>
+        <td>That</td>
+        <td>The other</td>
+    </tr>
+    <tr>
+        <td>Ladybird</td>
+        <td>Locust</td>
+        <td>Lunch</td>
+    </tr>
+</table>
+
+<h3>Using thead, tfoot, tbody</h3>
+<table>
+    <thead>
+        <tr>
+            <td>Header 1</td>
+            <td>Header 2</td>
+            <td>Header 3</td>
+        </tr>
+    </thead>
+    <tfoot>
+        <tr>
+            <td>Footer 1</td>
+            <td>Footer 2</td>
+            <td>Footer 3</td>
+        </tr>
+    </tfoot>
+    <tbody>
+        <tr>
+            <td>Cell 1</td>
+            <td>Cell 2</td>
+            <td>Cell 3</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+<h2>5. Accessible Links</h2>
+<ul>
+    <li><a href="here.html" tabindex="1">Here</a></li>
+    <li><a href="there.html" tabindex="3">There</a></li>
+    <li><a href="limbo.html" tabindex="2">Limbo</a></li>
+</ul>
+<p><a href="#content" class="skip-link">Skip to main content</a></p>
+
+<hr>
+<h2>6. Accessible Forms</h2>
+<form>
+    <fieldset>
+        <legend>Name</legend>
+        <label for="firstName">First Name</label>
+        <input name="firstName" id="firstName" tabindex="1" accesskey="f">
+
+        <label for="lastName">Last Name</label>
+        <input name="lastName" id="lastName" tabindex="2">
+    </fieldset>
+
+    <fieldset>
+        <legend>Address</legend>
+        <label for="address">Address</label>
+        <textarea name="address" id="address" tabindex="3"></textarea>
+
+        <label for="postcode">Postal Code</label>
+        <input name="postcode" id="postcode" tabindex="4">
+    </fieldset>
+
+    <label for="country">Country</label>
+    <select name="country" id="country" tabindex="5">
+        <optgroup label="Africa">
+            <option value="gam">Gambia</option>
+            <option value="mad">Madagascar</option>
+            <option value="nam">Namibia</option>
+        </optgroup>
+        <optgroup label="Europe">
+            <option value="fra">France</option>
+            <option value="rus">Russia</option>
+            <option value="uk">UK</option>
+        </optgroup>
+        <optgroup label="North America">
+            <option value="can">Canada</option>
+            <option value="mex">Mexico</option>
+            <option value="usa">USA</option>
+        </optgroup>
+    </select>
+</form>
+
+<hr>
+<h2>7. HTML5 Form Input Types</h2>
+<p>Email with validation and placeholder:</p>
+<input type="email" placeholder="you@somewhere.com">
+
+<p>Number input with min, max, step:</p>
+<input type="number" step="2" min="20" max="30" value="22">
+
+<p>Range input (slider):</p>
+<input type="range" min="15" max="25" step="0.5" value="18.5">
+
+<p>Color picker:</p>
+<input type="color" value="#ff8800">
+
+<hr>
+<h2>8. Data List</h2>
+<input list="country_name" placeholder="Start typing a country">
+<datalist id="country_name">
+    <option value="Afghanistan">
+    <option value="Albania">
+    <option value="Algeria">
+    <option value="Andorra">
+    <option value="Armenia">
+    <option value="Australia">
+    <option value="Austria">
+    <option value="Azerbaijan">
+</datalist>
+
+<hr>
+<h2>9. Embedded Content: Video, Audio, Canvas</h2>
+
+<h3>Video</h3>
+<video src="kitties.mp4" controls width="300" height="200" poster="fluffy.jpg" autoplay muted loop></video>
+
+<h3>Audio</h3>
+<audio src="meow_mix.mp3" controls></audio>
+
+<h3>Canvas</h3>
+<canvas id="myCanvas" width="400" height="200" style="border:1px solid #333;">
+    Your browser does not support canvas.
+</canvas>
+<script>
+    const c = document.getElementById("myCanvas");
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "orange";
+    ctx.fillRect(20, 20, 150, 100);
+    ctx.fillStyle = "blue";
+    ctx.font = "20px Arial";
+    ctx.fillText("Canvas Text", 200, 70);
+</script>
+
+</body>
+</html>

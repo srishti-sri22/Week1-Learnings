@@ -1,3 +1,9 @@
-*{
-    color: blanchedalmond;
+
+
+input[type=search] {
+  background: url(elemental-up-inside-out-pixar.avif) right no-repeat;
 }
+
+input[type=email]:valid { background: green; }
+input[type=email]:invalid { background: red; }
+
